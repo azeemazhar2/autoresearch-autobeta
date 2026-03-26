@@ -1,158 +1,241 @@
-# AutoResearch & AutoBeta: Research Intelligence Skills
+# AutoResearch & AutoBeta: OpenClaw Research Skills
 
-This repository contains two complementary research acceleration systems used by R Mini Arnold (AI Chief of Staff).
+This repository contains the **reusable skill definitions** for two core research acceleration systems used by R Mini Arnold (AI Chief of Staff).
+
+These are the **skill templates** themselves — not specific instances or projects that use them.
 
 ## Contents
 
-### 1. **skills-autoresearch/** — AutoResearch Skill
-The core AutoResearch skill for rapid multi-angle research via parallel agent threads.
+### 1. **skills-autoresearch/** — AutoResearch Skill (Reusable)
 
-**Location in OpenClaw:** `~/.openclaw/skills/autoresearch/`
+**Original location:** `~/.openclaw/skills/autoresearch/`
 
 **Files:**
-- `SKILL.md` — Skill definition & usage documentation
-- `references/` — Reference materials & templates
-- `templates/` — Execution templates
+- `SKILL.md` — Complete skill definition, usage guide, triggers, examples
+- `references/` — Background materials (oracle design, personas)
+- `templates/` — Execution templates for parallel search
 
-**Use Case:** Lightning-fast research across multiple dimensions (web search, hypothesis testing, pattern discovery).
+**What it does:**
+- Multi-angle web research via parallel agent threads
+- Configurable searches (Brave, Perplexity, news sources)
+- Fast research loops (5–15 minutes typical)
+- Returns synthesized brief + source citations
 
----
-
-### 2. **projects-autobeta/** — AutoBeta Experiment System
-The auto-beta research harness for iterative strategy refinement via landscape survey → oracle design → multi-thread search → tournament selection.
-
-**Location in OpenClaw:** `~/clawd/ev-growth-autobeta/`
-
-**Core Files:**
-- `program.md` — Program definition (agent instructions)
-- `evaluate.md` — Evaluation framework (oracle, scoring dimensions)
-- `run_loop.py` — Python execution harness
-- `bedrock-call.sh` — AWS Bedrock API wrapper
-- `experiment_v0.md` through `experiment_v26.md` — Iteration history (27 runs)
-- `experiment_final.md` — Final converged result
-- `run-log.md` — Full execution log
-
-**Use Case:** Deep strategy research with iterative refinement, convergence detection, and tournament-based improvement.
+**Use case:** Rapid fact-checking, news analysis, multi-dimensional research questions
 
 ---
 
-## How They Work Together
+### 2. **skills-autobeta/** — AutoBeta Skill (Reusable)
 
-**AutoResearch (Fast, Shallow)**
-- Multi-angle web search
-- Rapid hypothesis validation
-- Good for: facts, news, current events
-- Speed: 5–15 minutes per query
+**Original location:** `~/.openclaw/skills/auto-beta/`
 
-**AutoBeta (Deep, Iterative)**
-- Landscape survey + oracle design
-- 3 parallel search threads
-- Tournament selection every 15 iterations
-- Convergence detection (10+ non-improvements)
-- Good for: strategy, thesis refinement, complex problems
-- Speed: 45–90 minutes per run
+**Files:**
+- `SKILL.md` — Complete skill definition, invocation syntax, configuration
+- `references/` — Background materials (oracle patterns, evaluation frameworks)
+
+**What it does:**
+- Iterative strategy refinement via multi-thread landscape search
+- Phase 0: Conceptual landscape survey (4-cluster mapping)
+- Phase 1: Oracle design (persona + scoring dimensions)
+- Phase 2–5: Parallel threads with tournament selection + escape detection
+- Converges on best strategy when improvement stalls
+- Returns board-ready memo + score progression + iteration history
+
+**Use case:** Deep strategy research, thesis refinement, complex problem-solving (45–90 min per run)
 
 ---
 
-## Example: Pearson Education IPO (March 25, 2026)
+## Key Difference: Skill vs. Instance
 
-**AutoBeta was used to answer:** "How do we build AI capabilities that create lasting advantage?"
+| | Skill (This Repo) | Instance (Project) |
+|---|---|---|
+| **Location** | `~/.openclaw/skills/` | `~/clawd/PROJECT-NAME/` |
+| **Purpose** | Reusable tool definition | Specific output/run |
+| **What it is** | SKILL.md + templates | Results, experiment iterations, logs |
+| **Example instance** | `skills-autoresearch/SKILL.md` | `~/clawd/igb-autoresearch/` (book research run) |
+| **Other instances** | — | `ev-growth-autobeta/` (Pearson strategy), `ev-headline-autoresearch/` (headline analysis) |
 
-**Result:** 30-iteration run converged at score **9.74/10**
+---
 
-**Winning thesis:** Regulatory monopoly as structural advantage:
-- Ofqual B3 restricts Edexcel outcome data
-- GED Testing Service governance (ACE board)
-- ESFA data sharing rules (BTEC)
-→ Pearson becomes mandatory compliance layer for AI in education
+## How to Use These Skills
 
-**Cost:** ~$65–85 in Bedrock API credits  
-**Time:** 43m 55s  
-**Output:** Board-ready strategy memo
+### AutoResearch
+```bash
+# From Discord/Slack/WhatsApp/Telegram:
+/autoresearch "Your research question" --oracle-hint "relevant context"
+
+# The skill executes:
+# - Web search (Brave)
+# - Parallel research threads
+# - Synthesis + briefing
+# - Returns results in-channel
+```
+
+### AutoBeta
+```bash
+# From Discord/Slack/WhatsApp/Telegram:
+/autobeta "Your strategy question" --oracle-hint "context" --iterations 30 --auto
+
+# The skill executes:
+# - Landscape survey
+# - Oracle design
+# - Multi-thread search + tournament
+# - Returns board-ready memo + score progression
+```
 
 ---
 
 ## Architecture
 
+### AutoResearch (Fast Loop)
 ```
-AutoBeta Loop:
-  Phase 0: Landscape survey (4-cluster conceptual map)
-    ↓
-  Phase 1: Oracle design (3 personas × 4 scoring dimensions)
-    ↓
-  Phase 2–5: 3 parallel threads
-    • Thread 1: Data moat exploration
-    • Thread 2: Institutional/regulatory lock-in
-    • Thread 3: Pedagogy science architecture
+Question
+  ↓
+Split into 3–5 search angles
+  ↓
+Parallel agent threads (Brave, Perplexity, etc.)
+  ↓
+Synthesize results
+  ↓
+Return brief + sources (5–15 min)
+```
+
+### AutoBeta (Deep Loop)
+```
+Strategy question + oracle hint
+  ↓
+Phase 0: Landscape survey (4-cluster conceptual map)
+  ↓
+Phase 1: Oracle design (personas + scoring dimensions)
+  ↓
+Phase 2–5: 3 parallel search threads
+    Thread 1: Dimension A exploration
+    Thread 2: Dimension B exploration
+    Thread 3: Dimension C exploration
     
-    Within each thread:
-      → Generate candidate (v0, v1, v2, ...)
-      → Score via oracle (Bedrock Opus)
-      → Escape if score stalls
-      → Tournament every 15 iterations across threads
-    
-    Repeat until convergence (10 consecutive non-improvements)
-    ↓
-  Final: Best candidate + score progression report
+    Per thread:
+      - Generate candidates (v0, v1, v2...)
+      - Score via oracle (Bedrock Opus)
+      - Escape if stalled
+      - Tournament every 15 iterations
+  ↓
+Converge on best (10+ non-improvements = stop)
+  ↓
+Return memo + score progression + all iterations (45–90 min)
 ```
 
 ---
 
-## Configuration
+## Configuration (Per Skill)
 
-### AutoResearch
-- Multi-angle web search (Brave, perplexity, news sources)
-- Parallel agent threads (default: 3)
-- Configurable search filters (freshness, domain, language)
+### AutoResearch config
+- `sources`: `["brave", "perplexity", "hackernews"]` (configurable)
+- `parallel_threads`: default 3
+- `freshness_filter`: e.g., "last 7 days"
+- `languages`: e.g., `["en"]`
 
-### AutoBeta
-- LLM: AWS Bedrock Claude Opus (primary evaluator)
-- Search model: Bedrock Claude Sonnet (candidate generation)
-- Iteration budget: Configurable (typical: 30 iterations)
-- Tournament interval: 15 iterations (tunable)
-- Convergence threshold: 10 consecutive non-improvements
+### AutoBeta config
+- `llm_oracle`: AWS Bedrock Claude Opus (primary evaluator)
+- `llm_generator`: Bedrock Claude Sonnet (candidate generation)
+- `iterations`: typical 20–50 (user-configurable)
+- `tournament_interval`: every 15 iterations (tunable)
+- `convergence_threshold`: 10 consecutive non-improvements
 
 ---
 
-## Quick Start
+## Example: How a Skill Instance Was Created
 
-### Run AutoResearch
+**Skill:** AutoBeta (this repo)
+**Question:** "How do we build AI capabilities that create lasting advantage for Pearson Education?"
+**Instance created:** `~/clawd/ev-growth-autobeta/` (30 iterations)
+**Result:** Score 9.74/10, converged on regulatory monopoly thesis
+**Time:** 43m 55s
+**Cost:** $65–85 (Bedrock API)
+
+The **skill** (in this repo) is the reusable tool; the **instance** (ev-growth-autobeta) is the specific output.
+
+---
+
+## Files in This Repo
+
+```
+autoresearch-autobeta/
+├── README.md                          (this file)
+├── skills-autoresearch/
+│   ├── SKILL.md                       (full skill definition)
+│   ├── references/
+│   │   ├── oracle-design.md           (oracle selection guide)
+│   │   └── personas.md                (persona library reference)
+│   └── templates/
+│       ├── evaluate.md.tmpl           (scoring template)
+│       ├── experiment_v0.md.tmpl      (candidate template)
+│       └── program.md.tmpl            (agent instruction template)
+└── skills-autobeta/
+    ├── SKILL.md                       (full skill definition)
+    └── references/
+        ├── oracle-patterns.md         (evaluation frameworks)
+        └── convergence-patterns.md    (escape + tournament logic)
+```
+
+---
+
+## Quick Start: Read the Skills
+
+**AutoResearch skill:**
 ```bash
-/autoresearch "exponential technology India" --oracle-hint "policy, infrastructure, adoption curves"
+cat ~/.openclaw/skills/autoresearch/SKILL.md
+# or view in repo: skills-autoresearch/SKILL.md
 ```
 
-### Run AutoBeta
+**AutoBeta skill:**
 ```bash
-/autobeta "Your strategy question here" --oracle-hint "relevant context" --iterations 30 --auto
+cat ~/.openclaw/skills/auto-beta/SKILL.md
+# or view in repo: skills-autobeta/SKILL.md
 ```
 
 ---
 
-## Git History
+## Related Projects (Using These Skills)
 
-**Committed:** 26 March 2026 02:27 GMT  
-**Author:** R Mini Arnold <mini.arnold@exponentialview.co>  
-**Initial commit:** skills-autoresearch + projects-autobeta
+These are **instances/specific runs**, not part of this repo:
 
----
+- `~/clawd/ev-growth-autobeta/` — Pearson Education strategy (27 iterations)
+- `~/clawd/igb-autoresearch/` — Book research
+- `~/clawd/ev-headline-autoresearch/` — Headline analysis
+- `~/clawd/landscape-coverage-autoresearch/` — Landscape research
+- Plus 5+ others
 
-## Deployment Notes
-
-Both are operational on RMA Mini (production instance).
-
-- **AutoResearch:** Skill available in OpenClaw (Discord/WhatsApp/Slack/Telegram)
-- **AutoBeta:** Sub-agent harness (spawns as isolated session, reports to Discord #autoresearch)
+Each is a **project folder** containing results, not the skill itself.
 
 ---
 
-## References
+## Deployment
 
-- Azeem Azhar's argument archetypes (7 patterns)
-- MECE principle for landscape design
-- Multi-armed bandit / tournament selection theory
-- Bedrock + Claude models for high-stakes thinking
+Both skills are **active in OpenClaw** on RMA Mini:
+
+- **AutoResearch:** Callable via `/autoresearch` in Discord/Slack/WhatsApp/Telegram
+- **AutoBeta:** Callable via `/autobeta` (spawns isolated sub-agent, reports results to Discord)
 
 ---
 
-**Maintained by:** R Mini Arnold 💪🏽  
-**Last updated:** 26 March 2026
+## Technical Notes
+
+- **LLM:** AWS Bedrock (Claude Opus for evaluation, Sonnet for generation)
+- **Search integration:** Brave Search API, Perplexity API, HackerNews API
+- **Execution:** Sub-agent harness (isolated sessions, multi-threaded)
+- **Output:** Markdown reports with iteration history + scoring
+- **Cost:** ~$5–150 per run depending on iterations + oracle calls
+
+---
+
+## Maintained by
+
+**R Mini Arnold** 💪🏽  
+OpenClaw Chief of Staff Agent  
+Exponential View
+
+---
+
+**Repository created:** 26 March 2026  
+**Last updated:** 26 March 2026  
+**Status:** Active production skills
