@@ -31,7 +31,7 @@ Best for: book theses, essay frames, intellectual arguments, paradigm claims.
 
 ### Writing — Title / Tagline / Cover copy
 
-Best for: book titles, product names, essay titles, positioning lines.
+Best for: product names, essay titles, positioning lines.
 
 | Dimension | Question | What a 10 looks like |
 |---|---|---|
@@ -50,17 +50,6 @@ Best for: product positioning, enterprise pitch, go-to-market framing, investor 
 | **Resonance** | Does it match a live pain the target audience is carrying right now? | Immediate recognition: "yes, that's my problem" |
 | **Coherence** | Does the claim hold together under 5 minutes of stress-testing? | No obvious fatal objections |
 | **Compression** | Can the target audience explain it in one sentence to their boss? | Buyer can relay it accurately |
-
-### Essay / Op-Ed / Newsletter
-
-Best for: Substack posts, op-eds, opinion pieces, newsletter angles.
-
-| Dimension | Question | What a 10 looks like |
-|---|---|---|
-| **Hook** | Does the opening make stopping feel like a loss? | Reader cannot exit in the first 3 paragraphs |
-| **Novelty** | Is there something here the reader hasn't seen framed this way? | "I haven't read this take before" |
-| **Evidence tension** | Does it make a claim specific enough to be falsifiable, not just plausible? | Reader can imagine what would disprove it |
-| **Compression** | Can the reader state the essay's argument in one sentence? | Retweetable claim |
 
 ### Abstract / Research Summary
 
