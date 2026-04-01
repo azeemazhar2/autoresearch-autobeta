@@ -1,6 +1,6 @@
 ---
 name: auto-beta
-description: Enhanced autoresearch skill with escape harness — prevents local minima and scans the conceptual landscape. Use instead of /autoresearch when you want deeper search: parallel threads, adaptive axes, crossover recombination. Same invocation pattern as autoresearch but runs 3 parallel search threads with tournament selection, basin detection, and domain-configurable fingerprinting. Trigger: /auto-beta, "use auto-beta", "run auto-beta on", or any autoresearch task where the user explicitly wants the enhanced harness. Cost: ~$90–150/run (vs ~$20 for basic autoresearch). GitHub: Exponential-View-co/ev-autoresearch.
+description: Enhanced autoresearch skill with escape harness — prevents local minima and scans the conceptual landscape. Use instead of /autoresearch when you want deeper search: parallel threads, adaptive axes, crossover recombination. Same invocation pattern as autoresearch but runs 3 parallel search threads with tournament selection, basin detection, and domain-configurable fingerprinting. Trigger: /auto-beta, "use auto-beta", "run auto-beta on", or any autoresearch task where the user explicitly wants the enhanced harness. Cost: ~$90–150/run (vs ~$20 for basic autoresearch).
 ---
 
 # Auto-Beta Skill
@@ -185,7 +185,7 @@ Stop the loop when:
 - Iteration budget exhausted (`--iterations N`)
 - User says stop
 
-Post convergence report to #autoresearch (`1480667040174833878`):
+Post convergence report:
 ```
 /auto-beta [task] CONVERGED
 
@@ -197,7 +197,7 @@ Winning mechanisms (kept changes, ranked by score lift):
   1. +X.XX — [what changed]
   2. ...
 What didn't move: [discarded directions]
-Files: ~/clawd/[task-slug]-autoresearch/
+Files: [project-dir]/[task-slug]-autoresearch/
 Cost: ~$XXX
 ```
 
@@ -208,8 +208,6 @@ Cost: ~$XXX
 - **`references/oracle-design.md`** — oracle patterns by problem type
 - **`references/personas.md`** — ev-personas access + selection guide
 - **`../skills-autoresearch/templates/`** — program, evaluate, experiment_v0 templates (shared with autoresearch)
-- **`Exponential-View-co/ev-autoresearch`** — full design evolution + evaluation history
-
 ---
 
 ## Notes for beta testing
@@ -217,6 +215,5 @@ Cost: ~$XXX
 This skill is in beta. Known gaps:
 - Thread management is sequential within a single agent session (true parallelism requires multiple sub-agents coordinated externally)
 - The harness instructions are complex — if a step fails or produces unexpected output, fall back to the simpler `autoresearch` skill
-- Report failures and unexpected evaluator behaviour to #autoresearch
 
 Stable production skill: `autoresearch` (single-thread, proven, ~$20/run)
