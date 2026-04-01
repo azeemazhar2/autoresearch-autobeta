@@ -2,7 +2,7 @@
 
 ## What is this?
 
-This repository contains two **AI skill definitions** for autonomous iterative research — a pattern inspired by [Andrej Karpathy's observation](https://x.com/karpathy/status/1886192184808149383) (March 2025) that any domain with a scalar oracle and fast feedback can be optimised.
+This repository contains two **AI skill definitions** for autonomous iterative research — a pattern inspired by [Andrej Karpathy's observation](https://x.com/karpathy/status/1886192184808149383) (March 2026) that any domain with a scalar oracle and fast feedback can be optimised.
 
 The core loop is simple: a human states a problem, the AI auto-designs a **scoring oracle** (judge panel + scoring dimensions), then iterates one atomic change at a time — keeping improvements, discarding regressions — until convergence. The oracle quality determines everything.
 
@@ -11,7 +11,7 @@ The core loop is simple: a human states a problem, the AI auto-designs a **scori
 | | AutoResearch | AutoBeta |
 |---|---|---|
 | **Speed** | 5–15 minutes | 45–90 minutes |
-| **Cost** | ~$2–5 per run | ~$15–25 per run |
+| **Cost** | ~$2–5 per run | ~$12–25 per run |
 | **Strategy** | Single-thread hill climbing | Multi-thread landscape search with escape mechanisms |
 | **Best for** | Quick refinement tasks | Complex strategy where the solution space has many distinct regions |
 
@@ -43,10 +43,11 @@ The core loop is simple: a human states a problem, the AI auto-designs a **scori
 **Files:**
 - `SKILL.md` — Complete skill definition, invocation syntax, configuration
 - `references/` — Background materials (oracle design, evaluation frameworks)
+- Uses shared templates from `skills-autoresearch/templates/`
 
 **What it does:**
 - Enhanced autoresearch with escape harness to avoid local minima
-- Phase 0: Conceptual landscape survey (4-cluster mapping)
+- Phase 0: Conceptual landscape survey (3-cluster mapping)
 - Phase 1: Oracle design (persona + scoring dimensions)
 - Phase 2–5: 3 parallel threads with tournament selection + escape detection
 - Converges on best strategy when improvement stalls across all threads
@@ -104,7 +105,7 @@ The skill executes:
 ```
 Problem statement
   ↓
-Auto-design oracle (3–4 scoring dimensions + 2–3 judge personas)
+Auto-design oracle (3–4 scoring dimensions + 3 judge personas)
   ↓
 User approves oracle
   ↓
@@ -121,7 +122,7 @@ Return best version + score history (5–15 min)
 ```
 Strategy question + oracle hint
   ↓
-Phase 0: Landscape survey (4-cluster conceptual map)
+Phase 0: Landscape survey (3-cluster conceptual map)
   ↓
 Phase 1: Oracle design (personas + scoring dimensions)
   ↓
@@ -146,17 +147,18 @@ Return memo + score progression + all iterations (45–90 min)
 ## Configuration
 
 ### AutoResearch
-- `sources`: `["brave", "perplexity", "hn-firebase"]` (configurable)
-- `parallel_threads`: default 3
-- `freshness_filter`: e.g., "last 7 days"
-- `languages`: e.g., `["en"]`
+- `iterations`: max 30 (default: run to convergence)
+- `convergence_threshold`: 10 consecutive non-improvements
 
 ### AutoBeta
-- `llm_oracle`: Claude Opus via AWS Bedrock (primary evaluator)
-- `llm_generator`: Claude Sonnet via AWS Bedrock (candidate generation)
 - `iterations`: typical 20–50 (user-configurable)
 - `tournament_interval`: every 15 iterations (tunable)
-- `convergence_threshold`: 10 consecutive non-improvements
+- `convergence_threshold`: 10 consecutive non-improvements across all threads
+
+### LLM recommendations
+- **Oracle/evaluator:** strong model (e.g. Claude Opus)
+- **Candidate generation:** fast model (e.g. Claude Sonnet)
+- **Gate/cluster calls:** lightweight model (e.g. Claude Haiku)
 
 ---
 
@@ -167,7 +169,7 @@ Return memo + score progression + all iterations (45–90 min)
 **Iterations:** 27
 **Result:** Score 9.74/10, converged on regulatory monopoly thesis
 **Time:** 43m 55s
-**Cost:** ~$12–20 (Bedrock API)
+**Cost:** ~$12–20
 
 The **skill** (this repo) is the reusable tool definition. The run above is one **instance** — a specific output produced by invoking the skill.
 
@@ -181,7 +183,7 @@ autoresearch-autobeta/
 ├── skills-autoresearch/
 │   ├── SKILL.md                       (full skill definition)
 │   ├── references/
-│   │   ├── oracle-design.md           (oracle selection guide)
+│   │   ├── oracle-design.md           (oracle design patterns)
 │   │   └── personas.md                (persona library reference)
 │   └── templates/
 │       ├── evaluate.md.tmpl           (scoring template)
@@ -190,7 +192,7 @@ autoresearch-autobeta/
 └── skills-autobeta/
     ├── SKILL.md                       (full skill definition)
     └── references/
-        ├── oracle-design.md           (evaluation frameworks)
+        ├── oracle-design.md           (oracle design patterns)
         └── personas.md                (persona library reference)
 ```
 
@@ -214,9 +216,8 @@ Then explore the oracle design guide (`references/oracle-design.md`) — it cont
 
 ## Technical Notes
 
-- **LLM:** AWS Bedrock (Claude Opus for evaluation, Sonnet for generation)
-- **Search integration:** Brave Search API, Perplexity API, Hacker News Firebase API (read-only, limited item/story data)
-- **Execution:** Sub-agent harness (isolated sessions, multi-threaded)
+- **LLM:** Any capable LLM (recommended: Opus-class for evaluation, Sonnet-class for generation)
+- **Execution:** Sub-agent harness (isolated sessions, multi-threaded for AutoBeta)
 - **Output:** Markdown reports with iteration history + scoring
 - **Cost:** ~$2–25 per run depending on skill, iterations, and oracle calls
 

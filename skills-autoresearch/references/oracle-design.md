@@ -104,6 +104,6 @@ Odd panel sizes prevent ties. 3 is the default. 5 for high-stakes convergence ru
 
 ## Evaluator agent instruction
 
-The evaluator must be a **strong model** (opus-bedrock preferred). Weak evaluators produce noisy scores and the loop fails to converge.
+The evaluator must be a **strong model** (Opus-class preferred). Weak evaluators produce noisy scores and the loop fails to converge.
 
 Never modify `evaluate.md` mid-run — this invalidates all comparisons. If the oracle needs changing, start a new run.

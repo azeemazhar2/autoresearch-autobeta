@@ -107,10 +107,10 @@ mkdir -p [project-dir]/[task-slug]-autoresearch/
 
 ## Phase 2 — The Loop
 
-### Iteration agent (sonnet-bedrock)
+### Iteration agent (Sonnet-class model)
 Spawn with: `program.md` contents + current best experiment file. Instruction: generate ONE iteration — change ONE element per the priority order. Output the full new version.
 
-### Evaluator agent (opus-bedrock — always strong)
+### Evaluator agent (Opus-class model — always strong)
 Spawn with: `evaluate.md` contents + new experiment file + "previous best score was X.XX". Returns: FINAL SCORE, KEEP/DISCARD, WEAKEST ELEMENT, SUGGESTED DIRECTION.
 
 ### Route the result
@@ -173,7 +173,7 @@ Next direction: [1 sentence]
 
 - **Change ONE element per iteration** — the loop only works if changes are atomic
 - **The oracle is frozen** for the duration of a run — never modify evaluate.md mid-run
-- **Evaluator must be strong** — always opus-bedrock for evaluation
+- **Evaluator must be strong** — always use a strong model (Opus-class) for evaluation
 - **Direction: always bolder** — discard changes that hedge or qualify the claim
 - **Log everything** — keep run logs in the loop directory and post summaries wherever your workflow expects progress updates
 - **Oracle quality = convergence quality** — spend time on oracle design; a vague oracle produces vague search
