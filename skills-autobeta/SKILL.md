@@ -211,7 +211,7 @@ Winning mechanisms (kept changes, ranked by score lift):
   2. +X.XX — [what changed]
 What didn't move: [discarded directions]
 Files: [project-dir]/[task-slug]-autobeta/
-Cost: ~$XXX
+Cost: ~$15–25
 Run log: run-log-[date].md (per thread)
 
 Recommend: review [experiment]_vN.md and decide if score is sufficient or restart with modified oracle.
