@@ -62,6 +62,28 @@ Best for: Substack posts, op-eds, opinion pieces, newsletter angles.
 | **Evidence tension** | Does it make a claim specific enough to be falsifiable, not just plausible? | Reader can imagine what would disprove it |
 | **Compression** | Can the reader state the essay's argument in one sentence? | Retweetable claim |
 
+### Sales Strategy — Segmentation / Account Targeting
+
+Best for: customer segmentation, account prioritisation, ideal customer profiles, territory strategy.
+
+| Dimension | Question | What a 10 looks like |
+|---|---|---|
+| **Reveal** | Does this segmentation expose a buying pattern that was invisible under the old lens? | Sales leader thinks "that explains why those deals kept stalling" |
+| **Fault line** | Do segments split on how they buy, not just what they look like? | Each segment has different objections, different champions, different close sequence |
+| **Sort speed** | Can a rep classify a live prospect without a dashboard? | Rep assigns the right segment by the second discovery question |
+| **Compression** | Can each segment be named and explained in one breath? | New hire uses the segmentation correctly in week one |
+
+### Campaign — Concept / Creative Territory / Messaging
+
+Best for: campaign concepts, creative territories, messaging frameworks, brand activations.
+
+| Dimension | Question | What a 10 looks like |
+|---|---|---|
+| **Pattern break** | Does this concept interrupt category autopilot? | Audience notices without being told to look |
+| **Tension grip** | Does it connect to a tension the audience is already carrying? | Audience recognizes their own unresolved feeling before the product appears |
+| **Stretch** | Can the concept extend across formats, channels, and moments without thinning? | Sixth execution feels as fresh as the first |
+| **Compression** | Can the creative team brief a new partner in one sentence? | External agency produces on-brief work from a one-line brief |
+
 ### Abstract / Research Summary
 
 Best for: paper abstracts, grant proposals, report executive summaries.
