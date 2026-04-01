@@ -173,8 +173,8 @@ autoresearch-autobeta/
 └── skills-autobeta/
     ├── SKILL.md                       (full skill definition)
     └── references/
-        ├── oracle-patterns.md         (evaluation frameworks)
-        └── convergence-patterns.md    (escape + tournament logic)
+        ├── oracle-design.md           (evaluation frameworks)
+        └── personas.md                (persona library reference)
 ```
 
 ---

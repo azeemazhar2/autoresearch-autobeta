@@ -207,7 +207,7 @@ Cost: ~$XXX
 
 - **`references/oracle-design.md`** — oracle patterns by problem type
 - **`references/personas.md`** — ev-personas access + selection guide
-- **`~/.openclaw/skills/autoresearch/templates/`** — program, evaluate, experiment_v0 templates
+- **`../skills-autoresearch/templates/`** — program, evaluate, experiment_v0 templates (shared with autoresearch)
 - **`Exponential-View-co/ev-autoresearch`** — full design evolution + evaluation history
 
 ---
