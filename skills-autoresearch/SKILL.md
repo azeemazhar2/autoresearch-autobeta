@@ -1,6 +1,6 @@
 ---
 name: autoresearch
-description: Autonomous iterative improvement loop for any writing or thinking task — thesis frames, book titles, essay angles, product positioning, strategy arguments. Give a problem statement, the agent auto-designs the oracle (scoring dimensions + judge panel), shows it for approval, then iterates one change at a time until convergence. Based on Karpathy's autoresearch pattern applied to ideas. Trigger phrases: "/autoresearch", "run an autoresearch loop on", "iterate on this using autoresearch", "use the autoresearch skill". Existing named loops: igb-thesis, igb-title. Discord channel: #autoresearch (1480667040174833878).
+description: Autonomous iterative improvement loop for any writing or thinking task — thesis frames, book titles, essay angles, product positioning, strategy arguments. Give a problem statement, the agent auto-designs the oracle (scoring dimensions + judge panel), shows it for approval, then iterates one change at a time until convergence. Based on Karpathy's autoresearch pattern applied to ideas. Trigger phrases: "/autoresearch", "run an autoresearch loop on", "iterate on this using autoresearch", "use the autoresearch skill".
 ---
 
 # Autoresearch Skill
@@ -8,20 +8,6 @@ description: Autonomous iterative improvement loop for any writing or thinking t
 Autonomous improvement loop for writing and thinking tasks. Human provides the problem. Agent designs the oracle, iterates, evaluates, keeps or discards, repeats until convergence.
 
 Based on Andrej Karpathy's autoresearch pattern (2026-03-07): the insight is that any domain with a scalar oracle and fast feedback can be optimised. The oracle quality determines everything.
-
----
-
-## Insight Log (write on completion)
-
-When an autoresearch loop converges, log the winning insight:
-```bash
-python3 ~/clawd/scripts/log-insight.py \
-  "[one-sentence distillation of the winning frame or key finding]" \
-  --domain [book|opera|ev|wef|general] \
-  --source autoresearch \
-  --tags "[relevant,comma,separated,tags]"
-```
-Domain: infer from the problem statement (book topics → book, investment topics → opera, etc.)
 
 ---
 
@@ -36,8 +22,6 @@ Domain: infer from the problem statement (book topics → book, investment topic
 /autoresearch "sharpen the positioning for Orbit's enterprise pitch"
 /autoresearch "iterate on this Substack intro" --oracle-hint "boldness and hook matter most"
 /autoresearch "find the best frame for my WEF paper abstract" --iterations 15
-/autoresearch igb-thesis          ← resume named loop
-/autoresearch igb-title           ← resume named loop
 ```
 
 **Flags:**
@@ -85,7 +69,7 @@ Present the following for confirmation (unless `--auto`):
 ORACLE DESIGN — [task slug]
 Problem: [restate]
 Experiment: [what will be iterated]
-Loop dir: ~/clawd/[task-slug]-autoresearch/
+Loop dir: [project-dir]/[task-slug]-autoresearch/
 
 PANEL: [persona 1] / [persona 2] / [persona 3]
 
@@ -107,7 +91,7 @@ Do NOT proceed to Phase 2 until confirmed (or `--auto` was passed).
 
 ### 6. Create loop directory and files
 ```bash
-mkdir -p ~/clawd/[task-slug]-autoresearch/
+mkdir -p [project-dir]/[task-slug]-autoresearch/
 # Write program.md, evaluate.md, [experiment]_v0.md
 ```
 
@@ -126,12 +110,12 @@ Spawn with: `evaluate.md` contents + new experiment file + "previous best score 
 - **DISCARD:** log reason and suggested direction, return to iteration agent with direction hint
 
 ### Convergence signals
-- 10 consecutive DISCARD iterations → loop has converged, report to Azeem
+- 10 consecutive DISCARD iterations → loop has converged, report to the user
 - Iteration budget exhausted (`--iterations N`)
-- Score delta < 0.05 for 5+ iterations → near-convergence, flag to Azeem
+- Score delta < 0.05 for 5+ iterations → near-convergence, flag to the user
 
-### Batch updates to Discord
-After every 5 iterations, post to #autoresearch (`1480667040174833878`):
+### Batch updates
+After every 5 iterations, post a progress update:
 ```
 [Task] Batch update: iterations 1–5
 Best score: X.XX (vN)
@@ -154,24 +138,11 @@ Score history: [v0: X.XX → vN: X.XX]
 Winning changes: [list of kept changes]
 What didn't move the score: [list of discarded directions]
 
-Files: ~/clawd/[task-slug]-autoresearch/
+Files: [project-dir]/[task-slug]-autoresearch/
 Run log: run-log-[date].md
 
 Recommend: review [experiment]_vN.md and decide if score is sufficient or restart with modified oracle.
 ```
-
----
-
-## Named Loops (existing instances)
-
-These are running instances of the pattern — do not delete or modify their program.md/evaluate.md.
-
-| Name | Directory | Status | Best score |
-|---|---|---|---|
-| `igb-thesis` | `~/clawd/igb-autoresearch/` | Active | ~8.5+ (v18) |
-| `igb-title` | `~/clawd/igb-title-autoresearch/` | Converged | 9.66 — "The Cage and the Curve" |
-
-To resume: `/autoresearch igb-thesis` reads the existing program.md, evaluate.md, and latest thesis_frame_vN.md, then continues the loop.
 
 ---
 
@@ -196,7 +167,7 @@ Next direction: [1 sentence]
 - **The oracle is frozen** for the duration of a run — never modify evaluate.md mid-run
 - **Evaluator must be strong** — always opus-bedrock for evaluation
 - **Direction: always bolder** — discard changes that hedge or qualify the claim
-- **Log everything** — run logs in the loop directory; Discord gets summaries
+- **Log everything** — run logs in the loop directory; post summaries to your notification channel
 - **Oracle quality = convergence quality** — spend time on oracle design; a vague oracle produces vague search
 
 ---

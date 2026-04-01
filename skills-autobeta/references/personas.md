@@ -1,20 +1,12 @@
 # Personas Reference
 
-How to select and use personas from the ev-personas repository in autoresearch loops.
+How to select and use personas in autoresearch loops.
+
+> **Note:** The `ev-personas` repository referenced below is private to Exponential View. The persona selection logic, panel structure, and ad-hoc creation guide are useful for building your own persona panels regardless of whether you have access to that specific repo.
 
 ---
 
-## Repository access
-
-**Repo:** `Exponential-View-co/ev-personas` (private)
-**Token:** stored in MEMORY.md as `ev-personas read token` (key: `EV_PERSONAS_TOKEN`)
-- Current value: **[REDACTED — stored securely in ~/.openclaw/credentials/]**
-
-**Base API URL:** `https://api.github.com/repos/Exponential-View-co/ev-personas/contents/`
-
----
-
-## Repository structure
+## Repository structure (ev-personas)
 
 ```
 personas/
@@ -69,17 +61,7 @@ registry.json     ← Full index of all personas with tags and domains
 
 ## How to fetch a persona
 
-```bash
-EV_PERSONAS_TOKEN="<from MEMORY.md>"
-
-# List personas
-curl -s -H "Authorization: Bearer $EV_PERSONAS_TOKEN" \
-  "https://api.github.com/repos/Exponential-View-co/ev-personas/contents/personas/synthetic" | jq -r '.[].name'
-
-# Fetch a specific persona
-curl -s -H "Authorization: Bearer $EV_PERSONAS_TOKEN" \
-  "https://api.github.com/repos/Exponential-View-co/ev-personas/contents/personas/synthetic/ken-cukier.yaml" | jq -r '.content' | base64 -d
-```
+If you maintain your own personas repository, use standard GitHub API access patterns (or direct file reads) to fetch persona definitions. Personas are stored as YAML files with role descriptions, domain tags, and evaluation preferences.
 
 ---
 
@@ -109,8 +91,3 @@ If ev-personas has nothing close, create a persona inline in `evaluate.md`. Requ
 
 Ad-hoc personas are defined once at the top of `evaluate.md` and stay fixed for the run.
 
----
-
-## Note on IGB loops
-
-The existing IGB autoresearch loops use ad-hoc personas (The Intelligent Generalist at the Frame-Break Moment — policy / tech / media variants). These were created before ev-personas was available. They remain valid and should not be replaced mid-run.

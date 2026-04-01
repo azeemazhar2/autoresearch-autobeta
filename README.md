@@ -1,87 +1,100 @@
-# AutoResearch & AutoBeta: OpenClaw Research Skills
+# AutoResearch & AutoBeta: AI Research Skill Definitions
 
-This repository contains the **reusable skill definitions** for two core research acceleration systems used by R Mini Arnold (AI Chief of Staff).
+## What is this?
 
-These are the **skill templates** themselves — not specific instances or projects that use them.
+This repository contains two **AI skill definitions** for autonomous iterative research — a pattern inspired by [Andrej Karpathy's observation](https://x.com/karpathy/status/1886192184808149383) (March 2025) that any domain with a scalar oracle and fast feedback can be optimised.
+
+The core loop is simple: a human states a problem, the AI auto-designs a **scoring oracle** (judge panel + scoring dimensions), then iterates one atomic change at a time — keeping improvements, discarding regressions — until convergence. The oracle quality determines everything.
+
+**Two flavors:**
+
+| | AutoResearch | AutoBeta |
+|---|---|---|
+| **Speed** | 5–15 minutes | 45–90 minutes |
+| **Cost** | ~$5–20 per run | ~$90–150 per run |
+| **Strategy** | Single-thread hill climbing | Multi-thread landscape search with escape mechanisms |
+| **Best for** | Quick refinement tasks | Complex strategy where the solution space has many distinct regions |
+
+**What you can do with this repo:** Read the skill definitions to understand the pattern. Adapt the templates, oracle design guide, and persona selection logic for your own agent setup.
+
+---
 
 ## Contents
 
-### 1. **skills-autoresearch/** — AutoResearch Skill (Reusable)
-
-**Original location:** `~/.openclaw/skills/autoresearch/`
+### 1. **skills-autoresearch/** — AutoResearch Skill
 
 **Files:**
 - `SKILL.md` — Complete skill definition, usage guide, triggers, examples
 - `references/` — Background materials (oracle design, personas)
-- `templates/` — Execution templates for parallel search
+- `templates/` — Execution templates for the iteration loop
 
 **What it does:**
-- Multi-angle web research via parallel agent threads
-- Configurable searches (Brave, Perplexity, news sources)
-- Fast research loops (5–15 minutes typical)
-- Returns synthesized brief + source citations
+- Autonomous iterative improvement of any writing or thinking task
+- Auto-designs a scoring oracle (dimensions + judge panel)
+- Iterates one change at a time, evaluates, keeps or discards
+- Converges when 10 consecutive iterations are discarded
 
-**Use case:** Rapid fact-checking, news analysis, multi-dimensional research questions
+**Use case:** Thesis refinement, book titles, essay angles, product positioning, strategy arguments
 
 ---
 
-### 2. **skills-autobeta/** — AutoBeta Skill (Reusable)
-
-**Original location:** `~/.openclaw/skills/auto-beta/`
+### 2. **skills-autobeta/** — AutoBeta Skill
 
 **Files:**
 - `SKILL.md` — Complete skill definition, invocation syntax, configuration
-- `references/` — Background materials (oracle patterns, evaluation frameworks)
+- `references/` — Background materials (oracle design, evaluation frameworks)
 
 **What it does:**
-- Iterative strategy refinement via multi-thread landscape search
+- Enhanced autoresearch with escape harness to avoid local minima
 - Phase 0: Conceptual landscape survey (4-cluster mapping)
 - Phase 1: Oracle design (persona + scoring dimensions)
-- Phase 2–5: Parallel threads with tournament selection + escape detection
-- Converges on best strategy when improvement stalls
+- Phase 2–5: 3 parallel threads with tournament selection + escape detection
+- Converges on best strategy when improvement stalls across all threads
 - Returns board-ready memo + score progression + iteration history
 
-**Use case:** Deep strategy research, thesis refinement, complex problem-solving (45–90 min per run)
+**Use case:** Deep strategy research, thesis refinement, complex problem-solving
 
 ---
 
-## Key Difference: Skill vs. Instance
+## Key Concept: Skill vs. Instance
 
-| | Skill (This Repo) | Instance (Project) |
+| | Skill (This Repo) | Instance (A Specific Run) |
 |---|---|---|
-| **Location** | `~/.openclaw/skills/` | `~/clawd/PROJECT-NAME/` |
-| **Purpose** | Reusable tool definition | Specific output/run |
-| **What it is** | SKILL.md + templates | Results, experiment iterations, logs |
-| **Example instance** | `skills-autoresearch/SKILL.md` | `~/clawd/igb-autoresearch/` (book research run) |
-| **Other instances** | — | `ev-growth-autobeta/` (Pearson strategy), `ev-headline-autoresearch/` (headline analysis) |
+| **Purpose** | Reusable tool definition | Specific output from one run |
+| **What it contains** | SKILL.md + templates + reference docs | Results, experiment iterations, run logs |
+| **Example** | `skills-autoresearch/SKILL.md` | A book research run that produced 18 iterations |
+| **Analogy** | The recipe | One meal cooked from the recipe |
+
+When you invoke a skill, it creates an **instance** — a project folder containing the oracle, all experiment versions, and score progression for that specific run.
 
 ---
 
 ## How to Use These Skills
 
-### AutoResearch
-```bash
-# From Discord/Slack/WhatsApp/Telegram:
-/autoresearch "Your research question" --oracle-hint "relevant context"
+These skills are designed to be integrated into an agent harness that supports sub-agent spawning and tool use. The invocation pattern:
 
-# The skill executes:
-# - Web search (Brave)
-# - Parallel research threads
-# - Synthesis + briefing
-# - Returns results in-channel
+### AutoResearch
 ```
+/autoresearch "problem statement" [--oracle-hint "what matters"] [--iterations N] [--auto]
+```
+
+The skill executes:
+1. Auto-designs a scoring oracle (dimensions + judge panel)
+2. Shows oracle for approval (unless `--auto`)
+3. Iterates: generate candidate → evaluate → keep or discard
+4. Reports convergence with best version + score history
 
 ### AutoBeta
-```bash
-# From Discord/Slack/WhatsApp/Telegram:
-/autobeta "Your strategy question" --oracle-hint "context" --iterations 30 --auto
-
-# The skill executes:
-# - Landscape survey
-# - Oracle design
-# - Multi-thread search + tournament
-# - Returns board-ready memo + score progression
 ```
+/autobeta "strategy question" [--oracle-hint "context"] [--iterations N] [--auto]
+```
+
+The skill executes:
+1. Landscape survey (maps the conceptual solution space)
+2. Oracle design (same pattern as autoresearch)
+3. 3 parallel search threads with tournament selection
+4. Escape mechanisms when threads get stuck
+5. Reports best strategy + score progression across all threads
 
 ---
 
@@ -89,15 +102,19 @@ These are the **skill templates** themselves — not specific instances or proje
 
 ### AutoResearch (Fast Loop)
 ```
-Question
+Problem statement
   ↓
-Split into 3–5 search angles
+Auto-design oracle (3–4 scoring dimensions + 2–3 judge personas)
   ↓
-Parallel agent threads (Brave, Perplexity, etc.)
+User approves oracle
   ↓
-Synthesize results
+Iteration loop:
+  Generate ONE changed version (Sonnet) → Score via oracle (Opus)
+  → KEEP if improved, DISCARD if not
   ↓
-Return brief + sources (5–15 min)
+Converge (10 consecutive discards = done)
+  ↓
+Return best version + score history (5–15 min)
 ```
 
 ### AutoBeta (Deep Loop)
@@ -115,44 +132,44 @@ Phase 2–5: 3 parallel search threads
     
     Per thread:
       - Generate candidates (v0, v1, v2...)
-      - Score via oracle (Bedrock Opus)
-      - Escape if stalled
+      - Score via oracle (Opus)
+      - Escape if stalled (axis-based or basin crossover)
       - Tournament every 15 iterations
   ↓
-Converge on best (10+ non-improvements = stop)
+Converge on best (10+ non-improvements across ALL threads = stop)
   ↓
 Return memo + score progression + all iterations (45–90 min)
 ```
 
 ---
 
-## Configuration (Per Skill)
+## Configuration
 
-### AutoResearch config
+### AutoResearch
 - `sources`: `["brave", "perplexity", "hackernews"]` (configurable)
 - `parallel_threads`: default 3
 - `freshness_filter`: e.g., "last 7 days"
 - `languages`: e.g., `["en"]`
 
-### AutoBeta config
-- `llm_oracle`: AWS Bedrock Claude Opus (primary evaluator)
-- `llm_generator`: Bedrock Claude Sonnet (candidate generation)
+### AutoBeta
+- `llm_oracle`: Claude Opus via AWS Bedrock (primary evaluator)
+- `llm_generator`: Claude Sonnet via AWS Bedrock (candidate generation)
 - `iterations`: typical 20–50 (user-configurable)
 - `tournament_interval`: every 15 iterations (tunable)
 - `convergence_threshold`: 10 consecutive non-improvements
 
 ---
 
-## Example: How a Skill Instance Was Created
+## Example Run
 
-**Skill:** AutoBeta (this repo)
+**Skill used:** AutoBeta
 **Question:** "How do we build AI capabilities that create lasting advantage for Pearson Education?"
-**Instance created:** `~/clawd/ev-growth-autobeta/` (30 iterations)
+**Iterations:** 27
 **Result:** Score 9.74/10, converged on regulatory monopoly thesis
 **Time:** 43m 55s
-**Cost:** $65–85 (Bedrock API)
+**Cost:** ~$65–85 (Bedrock API)
 
-The **skill** (in this repo) is the reusable tool; the **instance** (ev-growth-autobeta) is the specific output.
+The **skill** (this repo) is the reusable tool definition. The run above is one **instance** — a specific output produced by invoking the skill.
 
 ---
 
@@ -173,48 +190,25 @@ autoresearch-autobeta/
 └── skills-autobeta/
     ├── SKILL.md                       (full skill definition)
     └── references/
-        ├── oracle-patterns.md         (evaluation frameworks)
-        └── convergence-patterns.md    (escape + tournament logic)
+        ├── oracle-design.md           (evaluation frameworks)
+        └── personas.md                (persona library reference)
 ```
 
 ---
 
-## Quick Start: Read the Skills
+## Quick Start
 
-**AutoResearch skill:**
+Start by reading the skill definitions:
+
 ```bash
-cat ~/.openclaw/skills/autoresearch/SKILL.md
-# or view in repo: skills-autoresearch/SKILL.md
+# AutoResearch — the fast, single-thread version:
+cat skills-autoresearch/SKILL.md
+
+# AutoBeta — the enhanced multi-thread version:
+cat skills-autobeta/SKILL.md
 ```
 
-**AutoBeta skill:**
-```bash
-cat ~/.openclaw/skills/auto-beta/SKILL.md
-# or view in repo: skills-autobeta/SKILL.md
-```
-
----
-
-## Related Projects (Using These Skills)
-
-These are **instances/specific runs**, not part of this repo:
-
-- `~/clawd/ev-growth-autobeta/` — Pearson Education strategy (27 iterations)
-- `~/clawd/igb-autoresearch/` — Book research
-- `~/clawd/ev-headline-autoresearch/` — Headline analysis
-- `~/clawd/landscape-coverage-autoresearch/` — Landscape research
-- Plus 5+ others
-
-Each is a **project folder** containing results, not the skill itself.
-
----
-
-## Deployment
-
-Both skills are **active in OpenClaw** on RMA Mini:
-
-- **AutoResearch:** Callable via `/autoresearch` in Discord/Slack/WhatsApp/Telegram
-- **AutoBeta:** Callable via `/autobeta` (spawns isolated sub-agent, reports results to Discord)
+Then explore the oracle design guide (`references/oracle-design.md`) — it contains scoring dimension patterns for different problem types (writing, strategy, title, essay, abstract) that are useful beyond this specific tool.
 
 ---
 
@@ -224,18 +218,16 @@ Both skills are **active in OpenClaw** on RMA Mini:
 - **Search integration:** Brave Search API, Perplexity API, HackerNews API
 - **Execution:** Sub-agent harness (isolated sessions, multi-threaded)
 - **Output:** Markdown reports with iteration history + scoring
-- **Cost:** ~$5–150 per run depending on iterations + oracle calls
+- **Cost:** ~$5–150 per run depending on skill, iterations, and oracle calls
 
 ---
 
 ## Maintained by
 
-**R Mini Arnold** 💪🏽  
-OpenClaw Chief of Staff Agent  
-Exponential View
+**Exponential View**
 
 ---
 
-**Repository created:** 26 March 2026  
-**Last updated:** 26 March 2026  
+**Repository created:** 26 March 2026
+**Last updated:** 1 April 2026
 **Status:** Active production skills
