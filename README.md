@@ -146,17 +146,18 @@ Return memo + score progression + all iterations (45–90 min)
 ## Configuration
 
 ### AutoResearch
-- `sources`: `["brave", "perplexity", "hn-firebase"]` (configurable)
-- `parallel_threads`: default 3
-- `freshness_filter`: e.g., "last 7 days"
-- `languages`: e.g., `["en"]`
+- `iterations`: max 30 (default: run to convergence)
+- `convergence_threshold`: 10 consecutive non-improvements
 
 ### AutoBeta
-- `llm_oracle`: Claude Opus via AWS Bedrock (primary evaluator)
-- `llm_generator`: Claude Sonnet via AWS Bedrock (candidate generation)
 - `iterations`: typical 20–50 (user-configurable)
 - `tournament_interval`: every 15 iterations (tunable)
-- `convergence_threshold`: 10 consecutive non-improvements
+- `convergence_threshold`: 10 consecutive non-improvements across all threads
+
+### LLM recommendations
+- **Oracle/evaluator:** strong model (e.g. Claude Opus)
+- **Candidate generation:** fast model (e.g. Claude Sonnet)
+- **Gate/cluster calls:** lightweight model (e.g. Claude Haiku)
 
 ---
 
@@ -167,7 +168,7 @@ Return memo + score progression + all iterations (45–90 min)
 **Iterations:** 27
 **Result:** Score 9.74/10, converged on regulatory monopoly thesis
 **Time:** 43m 55s
-**Cost:** ~$12–20 (Bedrock API)
+**Cost:** ~$12–20
 
 The **skill** (this repo) is the reusable tool definition. The run above is one **instance** — a specific output produced by invoking the skill.
 
@@ -214,9 +215,8 @@ Then explore the oracle design guide (`references/oracle-design.md`) — it cont
 
 ## Technical Notes
 
-- **LLM:** AWS Bedrock (Claude Opus for evaluation, Sonnet for generation)
-- **Search integration:** Brave Search API, Perplexity API, Hacker News Firebase API (read-only, limited item/story data)
-- **Execution:** Sub-agent harness (isolated sessions, multi-threaded)
+- **LLM:** Any capable LLM (recommended: Opus-class for evaluation, Sonnet-class for generation)
+- **Execution:** Sub-agent harness (isolated sessions, multi-threaded for AutoBeta)
 - **Output:** Markdown reports with iteration history + scoring
 - **Cost:** ~$2–25 per run depending on skill, iterations, and oracle calls
 
