@@ -8,7 +8,7 @@ description: >-
   three parallel search threads with tournament selection, basin detection,
   and domain-configurable fingerprinting. Trigger: /autobeta, "use
   autobeta", "run autobeta on", or any autoresearch task where the user
-  explicitly wants the enhanced harness. Cost: ~$90–150/run versus ~$20 for
+  explicitly wants the enhanced harness. Cost: ~$15–25/run versus ~$2–5 for
   basic autoresearch.
 ---
 
@@ -18,7 +18,7 @@ Enhanced autoresearch with escape harness. Same oracle-design pattern as `autore
 
 **When to use:** Complex problems where the solution space has many distinct conceptual regions. Writing, strategy, thesis framing, product positioning, investment theses. Not for quick polish tasks where basic `/autoresearch` is sufficient.
 
-**Cost:** ~$90–150/run. Always flag this to the user before starting.
+**Cost:** ~$15–25/run. Always flag this to the user before starting.
 
 ---
 
@@ -66,7 +66,7 @@ Tournament interval: every 15 iterations
 Fingerprint check: every 5 iterations
 Escape: basin crossover (trigger: 3 consecutive escapes within 2% of best)
 Crossover: recombine top-3 historical bests
-Estimated cost: ~$90–150 for 30-iteration run
+Estimated cost: ~$15–25 for 30-iteration run
 
 FINGERPRINT VOCABULARY (domain-derived):
 Dim 1 — [label]: [options]
@@ -225,4 +225,4 @@ This skill is in beta. Known gaps:
 - Thread management is sequential within a single agent session (true parallelism requires multiple sub-agents coordinated externally)
 - The harness instructions are complex — if a step fails or produces unexpected output, fall back to the simpler `autoresearch` skill
 
-Stable production skill: `autoresearch` (single-thread, proven, ~$20/run)
+Stable production skill: `autoresearch` (single-thread, proven, ~$2–5/run)

@@ -11,7 +11,7 @@ The core loop is simple: a human states a problem, the AI auto-designs a **scori
 | | AutoResearch | AutoBeta |
 |---|---|---|
 | **Speed** | 5–15 minutes | 45–90 minutes |
-| **Cost** | ~$5–20 per run | ~$90–150 per run |
+| **Cost** | ~$2–5 per run | ~$15–25 per run |
 | **Strategy** | Single-thread hill climbing | Multi-thread landscape search with escape mechanisms |
 | **Best for** | Quick refinement tasks | Complex strategy where the solution space has many distinct regions |
 
@@ -167,7 +167,7 @@ Return memo + score progression + all iterations (45–90 min)
 **Iterations:** 27
 **Result:** Score 9.74/10, converged on regulatory monopoly thesis
 **Time:** 43m 55s
-**Cost:** ~$65–85 (Bedrock API)
+**Cost:** ~$12–20 (Bedrock API)
 
 The **skill** (this repo) is the reusable tool definition. The run above is one **instance** — a specific output produced by invoking the skill.
 
@@ -218,7 +218,7 @@ Then explore the oracle design guide (`references/oracle-design.md`) — it cont
 - **Search integration:** Brave Search API, Perplexity API, Hacker News Firebase API (read-only, limited item/story data)
 - **Execution:** Sub-agent harness (isolated sessions, multi-threaded)
 - **Output:** Markdown reports with iteration history + scoring
-- **Cost:** ~$5–150 per run depending on skill, iterations, and oracle calls
+- **Cost:** ~$2–25 per run depending on skill, iterations, and oracle calls
 
 ---
 
