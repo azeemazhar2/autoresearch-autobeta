@@ -1,67 +1,49 @@
 # Personas Reference
 
-How to select and use personas in autoresearch loops.
-
-> **Note:** This document assumes you may have a separate persona library in your own environment. The panel structure, selection logic, and ad-hoc creation guide below are reusable even if you do not.
+How to select and use personas in autoresearch and autobeta loops.
 
 ---
 
-## Example persona library structure
+## Available personas
 
-```
-personas/
-  synthetic/      ← General-purpose synthetic personas (most useful for autoresearch)
-  segments/       ← Market segment personas
-  technical/      ← Technical/specialist personas
-  book-editors/   ← Book editorial personas
-panels/           ← Pre-built multi-persona panels for common use cases
-registry.json     ← Full index of all personas with tags and domains
-```
+20 type-based personas covering all oracle design problem types. Each persona simulates a specific reader/judge archetype with a defined evaluation lens.
 
----
-
-## Available synthetic personas (as of 260312)
-
-| ID | Name | Domain | Best for |
+| ID | Type | Domain | Best for |
 |---|---|---|---|
-| carmen-li | Carmen Li | benchmark, strategy, financial data | competitive analysis, strategy stress-test |
-| chip-analyst | Chip Analyst | semiconductors, compute | technical product, hardware |
-| claire-fontaine | Claire Fontaine | — | — |
-| platform-strategist | Platform Strategist | platform, strategy | product strategy, platform thinking |
-| incumbent-adversary | Incumbent Adversary | competitive threat | positioning, competitive stress-test |
-| james-harrington | James Harrington | — | — |
-| ken-cukier | Ken Cukier | tech journalism, media | writing, book positioning |
-| kenji-nakamura | Kenji Nakamura | — | — |
-| lance-uggla | Lance Uggla | data, financial markets | data product strategy |
-| marcus-webb | Marcus Webb | — | — |
-| michael-zhao | Michael Zhao | — | — |
-| priya-krishnamurthy | Priya Krishnamurthy | — | — |
-| ravi-mehta | Ravi Mehta | — | — |
-| sarah-chen | Sarah Chen | — | — |
-| suki-chen | Suki Chen | — | — |
-| synthetic-quant-buyer | Synthetic Quant Buyer | quant, finance | financial product |
-| vc-stress-tester | VC Stress-Tester | venture capital | pitch, startup strategy |
+| `acquisitions-editor` | Commissioning Editor | publishing, non-fiction | Book theses, titles, whether it's publishable |
+| `cultural-critic` | Media/Culture Journalist | media, ideas, culture | Writing, essays, whether it shifts how readers see things |
+| `policy-intellectual` | Think-Tank Policy Director | policy, governance, public affairs | Theses, arguments, rigour under institutional scrutiny |
+| `bookshop-browser` | Intelligent Lay Reader at a Shelf | general non-fiction | Titles, cover copy, cold curiosity with no context |
+| `incumbent-adversary` | Competitor Executive | competitive strategy | Positioning, pitch — stress-tests from the threatened rival's POV |
+| `vc-stress-tester` | Venture Investor | startups, fundraising | Pitch, strategy — probes defensibility and delusion |
+| `enterprise-buyer` | VP/C-suite at Target Customer | enterprise sales, procurement | Positioning, pitch — does this solve my problem and can I sell it internally? |
+| `impatient-subscriber` | Busy Professional Newsletter Reader | media, newsletters | Essays, op-eds — will stop reading if the hook fails |
+| `contrarian-reader` | Argumentative Intelligent Reader | general | Essays, theses — actively hunts for weak claims |
+| `sales-leader` | VP Sales Managing a Team | sales, go-to-market | Segmentation, account strategy — can my reps actually use this? |
+| `revenue-ops-analyst` | RevOps / Data-Driven Sales Ops | sales ops, CRM, analytics | Segmentation — wants clean boundaries that map to pipeline data |
+| `field-rep` | Front-Line Account Executive | sales, enterprise | Segmentation — does this help me prioritise on Monday morning? |
+| `creative-director` | Agency Creative Director | advertising, campaigns | Campaign concepts — is it brave enough, does it stretch? |
+| `brand-strategist` | Brand/Comms Strategist | marketing, brand | Campaigns, messaging — is it differentiated, does it connect to brand truth? |
+| `target-consumer` | Representative Audience Member | configurable per brief | Campaigns — does this mean anything to me? |
+| `grant-reviewer` | Research Funding Reviewer | academic, research | Abstracts, proposals — clarity, contribution, worth funding? |
+| `peer-reviewer` | Academic Specialist | research, technical | Abstracts, research — rigour, scope, overclaiming |
+| `skeptical-board-member` | Non-Exec Director | corporate governance, strategy | Strategy stress-test — what could go wrong? |
+| `quant-analyst` | Quantitative/Financial Analyst | finance, data, markets | Monetisation, data strategy — are the numbers defensible? |
+| `lay-intelligent-reader` | Smart Generalist, No Domain Expertise | general | Any problem type — tests whether it communicates to non-specialists |
 
 ---
 
-## Available pre-built panels
+## Suggested panels by problem type
 
-| Panel | Best for |
-|---|---|
-| `book-editors.yaml` | Book content, titles, positioning |
-| `competitive-threat.yaml` | Competitive analysis |
-| `monetisation-strategy.yaml` | Monetisation strategy |
-| `full-panel.yaml` | General strategy review |
-| `gtm-pricing.yaml` | Go-to-market, pricing |
-| `institutional-credibility.yaml` | Academic / institutional work |
-| `product-strategy-review.yaml` | Product strategy review |
-| `strategy-stress-test.yaml` | Strategy stress-testing |
-
----
-
-## How to fetch a persona
-
-If you maintain your own personas repository, use standard GitHub API access patterns (or direct file reads) to fetch persona definitions. Personas are stored as YAML files with role descriptions, domain tags, and evaluation preferences.
+| Problem type | Default panel (3) | +Skeptic (4) |
+|---|---|---|
+| Book thesis / argument | acquisitions-editor, cultural-critic, policy-intellectual | + contrarian-reader |
+| Title / tagline | bookshop-browser, acquisitions-editor, cultural-critic | |
+| Strategy / pitch | incumbent-adversary, vc-stress-tester, enterprise-buyer | + skeptical-board-member |
+| Essay / newsletter | impatient-subscriber, cultural-critic, contrarian-reader | |
+| Sales segmentation | sales-leader, field-rep, revenue-ops-analyst | |
+| Campaign concept | creative-director, brand-strategist, target-consumer | |
+| Abstract / research | grant-reviewer, peer-reviewer, lay-intelligent-reader | |
 
 ---
 
@@ -69,17 +51,17 @@ If you maintain your own personas repository, use standard GitHub API access pat
 
 When selecting personas for a loop's evaluator panel:
 
-1. **Identify the problem domain** (writing, strategy, pitch, research, etc.)
-2. **Match to a pre-built panel** if one fits — use as-is or select 2–3 from it
-3. **If no panel fits**: pick from synthetic personas matching domain tags, OR create ad-hoc (see below)
-4. **Always include a skeptic** for strategy/positioning loops — `incumbent-adversary` or `vc-stress-tester`
-5. **For writing loops**: use `ken-cukier` (media/cultural) + one policy reader + one tech reader
+1. **Identify the problem domain** (writing, strategy, pitch, sales, campaign, research, etc.)
+2. **Match to a suggested panel** if one fits — use as-is or select 2–3 from it
+3. **If no panel fits**: pick from the persona table by matching domain tags, OR create ad-hoc (see below)
+4. **Always include a skeptic** for strategy/positioning loops — `incumbent-adversary`, `vc-stress-tester`, or `skeptical-board-member`
+5. **For writing loops**: use `cultural-critic` + one domain-specific reader + one generalist
 
 ---
 
 ## Creating ad-hoc personas
 
-If your persona library has nothing close, create a persona inline in `evaluate.md`. Required fields:
+If the persona library has nothing close, create a persona inline in `evaluate.md`. Required fields:
 
 ```
 ## Persona: [Name or archetype]
