@@ -54,7 +54,7 @@ Store `survey_result` in global state (cluster map, seeds, structural signatures
 
 Follow the same oracle design and persona selection process as the `autoresearch` skill:
 - Read `references/oracle-design.md` → design 3–4 scoring dimensions
-- Read `references/personas.md` → select 2–3 judge personas
+- Read `references/personas.md` → select 3 judge personas
 - Generate `experiment_v0.md`
 
 **Additional harness config to show for approval:**
@@ -104,7 +104,7 @@ Run orthogonality check on all 9 starting axes (3 per thread) before iteration 1
 
 Each iteration across all 3 threads:
 
-### Iteration agent (sonnet-bedrock)
+### Iteration agent (Sonnet-class model)
 - Input: program.md + current best for this thread + axis pool state
 - Output: ONE changed version + 3-element structural signature `[dim1_label, dim2_label, dim3_label]`
 
@@ -113,14 +113,14 @@ Each iteration across all 3 threads:
 - **ACTIVE cluster:** inject contrastive constraint — "Generate a candidate structurally distinct from your current cluster on ≥2 of: [dim1/dim2/dim3]. Your candidate must differ on those dimensions." After generation, G1c verifies compliance (haiku, ~$0.001). Fail → regenerate once → SAME_CLUSTER flag if still failing.
 - **EXHAUSTED cluster:** hard redirect — inject full structural seed of least-explored cluster: "You are being redirected. Do not generate variations of previous candidates. Aim at this territory: [seed]"
 
-### Evaluator agent (opus-bedrock)
+### Evaluator agent (Opus-class model)
 - Input: evaluate.md + new version + previous best score
 - Output: FINAL SCORE, KEEP/DISCARD, WEAKEST ELEMENT, SUGGESTED DIRECTION
 
 ### Route result
 ### G1 cluster assignment + gate threshold (uses survey_result)
 - G1: haiku call assigns candidate to nearest cluster (~$0.001). BOUNDARY_CASE → assign to less-explored cluster.
-- G2: classify cluster status — UNEXPLORED / ACTIVE / EXHAUSTED
+- G2: classify cluster status — UNEXPLORED (no candidates assigned yet) / ACTIVE (1+ candidates, still improving) / EXHAUSTED (3+ consecutive non-improvements from this cluster)
 - G3: apply threshold: **0.65** (unexplored) / **0.80** (active) / **0.90** (exhausted). SAME_CLUSTER candidates use ACTIVE threshold.
 
 - KEEP → save as new vN, update thread current-best, append signature to fingerprint log
@@ -134,13 +134,13 @@ Each iteration across all 3 threads:
 
 1. Dissect current-best into structural axes
 2. Derive antipodal candidate on each active axis
-3. Run 5-iteration mini-sprint per antipodal candidate (sonnet-bedrock)
-4. Evaluate each sprint winner (opus-bedrock)
+3. Run 5-iteration mini-sprint per antipodal candidate (Sonnet-class model)
+4. Evaluate each sprint winner (Opus-class model)
 5. Regression gate: winner must score ≥ current-best × 0.80
 6. PASS → promote as new thread current-best, reset counter to 0
 7. FAIL → reset counter to 5 (not 0 — keeps pressure on)
 
-**Adaptive axis discovery** (trigger: 2+ consecutive gate failures):
+**Adaptive axis discovery** (trigger: 2+ consecutive regression gate failures — i.e. escape candidates scoring below 0.80 × current-best):
 1. Read evaluator feedback on failed seeds
 2. Generate 2 new axes (sonnet) from evaluator's weakness language
 3. Orthogonality check each against all active axes (probe seed + opus comparison)
@@ -208,7 +208,21 @@ Winning mechanisms (kept changes, ranked by score lift):
 What didn't move: [discarded directions]
 Files: [project-dir]/[task-slug]-autobeta/
 Cost: ~$XXX
+Run log: run-log-[date].md (per thread)
+
+Recommend: review [experiment]_vN.md and decide if score is sufficient or restart with modified oracle.
 ```
+
+---
+
+## Key rules (never violate)
+
+- **Change ONE element per iteration per thread** — the loop only works if changes are atomic
+- **The oracle is frozen** for the duration of a run — never modify evaluate.md mid-run
+- **Evaluator must be strong** — always use a strong model (Opus-class) for evaluation
+- **Direction: always bolder** — discard changes that hedge or qualify the claim
+- **Log everything** — keep run logs per thread and post summaries wherever your workflow expects progress updates
+- **Oracle quality = convergence quality** — spend time on oracle design; a vague oracle produces vague search
 
 ---
 
