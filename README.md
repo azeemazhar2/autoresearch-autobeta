@@ -146,7 +146,7 @@ Return memo + score progression + all iterations (45–90 min)
 ## Configuration
 
 ### AutoResearch
-- `sources`: `["brave", "perplexity", "hackernews"]` (configurable)
+- `sources`: `["brave", "perplexity", "hn-firebase"]` (configurable)
 - `parallel_threads`: default 3
 - `freshness_filter`: e.g., "last 7 days"
 - `languages`: e.g., `["en"]`
@@ -215,7 +215,7 @@ Then explore the oracle design guide (`references/oracle-design.md`) — it cont
 ## Technical Notes
 
 - **LLM:** AWS Bedrock (Claude Opus for evaluation, Sonnet for generation)
-- **Search integration:** Brave Search API, Perplexity API, HackerNews API
+- **Search integration:** Brave Search API, Perplexity API, Hacker News Firebase API (read-only, limited item/story data)
 - **Execution:** Sub-agent harness (isolated sessions, multi-threaded)
 - **Output:** Markdown reports with iteration history + scoring
 - **Cost:** ~$5–150 per run depending on skill, iterations, and oracle calls

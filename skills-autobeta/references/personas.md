@@ -2,11 +2,11 @@
 
 How to select and use personas in autoresearch loops.
 
-> **Note:** The `ev-personas` repository referenced below is private to Exponential View. The persona selection logic, panel structure, and ad-hoc creation guide are useful for building your own persona panels regardless of whether you have access to that specific repo.
+> **Note:** This document assumes you may have a separate persona library in your own environment. The panel structure, selection logic, and ad-hoc creation guide below are reusable even if you do not.
 
 ---
 
-## Repository structure (ev-personas)
+## Example persona library structure
 
 ```
 personas/
@@ -27,7 +27,7 @@ registry.json     ← Full index of all personas with tags and domains
 | carmen-li | Carmen Li | benchmark, strategy, financial data | competitive analysis, strategy stress-test |
 | chip-analyst | Chip Analyst | semiconductors, compute | technical product, hardware |
 | claire-fontaine | Claire Fontaine | — | — |
-| ev-platform-strategist | EV Platform Strategist | platform, strategy | product strategy, platform thinking |
+| platform-strategist | Platform Strategist | platform, strategy | product strategy, platform thinking |
 | incumbent-adversary | Incumbent Adversary | competitive threat | positioning, competitive stress-test |
 | james-harrington | James Harrington | — | — |
 | ken-cukier | Ken Cukier | tech journalism, media | writing, book positioning |
@@ -50,11 +50,11 @@ registry.json     ← Full index of all personas with tags and domains
 |---|---|
 | `book-editors.yaml` | Book content, titles, positioning |
 | `competitive-threat.yaml` | Competitive analysis |
-| `ev-monetisation.yaml` | Monetisation strategy |
+| `monetisation-strategy.yaml` | Monetisation strategy |
 | `full-panel.yaml` | General strategy review |
 | `gtm-pricing.yaml` | Go-to-market, pricing |
 | `institutional-credibility.yaml` | Academic / institutional work |
-| `metis-full-review.yaml` | Metis-specific review |
+| `product-strategy-review.yaml` | Product strategy review |
 | `strategy-stress-test.yaml` | Strategy stress-testing |
 
 ---
@@ -79,7 +79,7 @@ When selecting personas for a loop's evaluator panel:
 
 ## Creating ad-hoc personas
 
-If ev-personas has nothing close, create a persona inline in `evaluate.md`. Required fields:
+If your persona library has nothing close, create a persona inline in `evaluate.md`. Required fields:
 
 ```
 ## Persona: [Name or archetype]
@@ -90,4 +90,3 @@ If ev-personas has nothing close, create a persona inline in `evaluate.md`. Requ
 ```
 
 Ad-hoc personas are defined once at the top of `evaluate.md` and stay fixed for the run.
-

@@ -1,6 +1,14 @@
 ---
 name: autoresearch
-description: Autonomous iterative improvement loop for any writing or thinking task — thesis frames, book titles, essay angles, product positioning, strategy arguments. Give a problem statement, the agent auto-designs the oracle (scoring dimensions + judge panel), shows it for approval, then iterates one change at a time until convergence. Based on Karpathy's autoresearch pattern applied to ideas. Trigger phrases: "/autoresearch", "run an autoresearch loop on", "iterate on this using autoresearch", "use the autoresearch skill".
+description: >-
+  Autonomous iterative improvement loop for any writing or thinking task:
+  thesis frames, book titles, essay angles, product positioning, and strategy
+  arguments. Give a problem statement, the agent designs the oracle (scoring
+  dimensions plus judge panel), shows it for approval, then iterates one
+  change at a time until convergence. Based on Karpathy's autoresearch
+  pattern applied to ideas. Trigger phrases: "/autoresearch", "run an
+  autoresearch loop on", "iterate on this using autoresearch", and "use the
+  autoresearch skill".
 ---
 
 # Autoresearch Skill
@@ -54,9 +62,9 @@ Read `references/oracle-design.md`. Select 3–4 scoring dimensions appropriate 
 
 ### 3. Select the panel
 Read `references/personas.md`. Match to problem domain:
-1. Check pre-built panels in ev-personas — use if fit
-2. Select 2–3 synthetic personas from ev-personas matching domain tags
-3. If nothing fits: create ad-hoc personas inline in evaluate.md
+1. Check any persona panel library available in your environment — use it if it fits
+2. Select 2–3 synthetic personas matching the domain tags you need
+3. If nothing fits: create ad-hoc personas inline in `evaluate.md`
 
 Default panel size: 3. Add a skeptic (incumbent-adversary or vc-stress-tester) for strategy/pitch loops.
 
@@ -167,7 +175,7 @@ Next direction: [1 sentence]
 - **The oracle is frozen** for the duration of a run — never modify evaluate.md mid-run
 - **Evaluator must be strong** — always opus-bedrock for evaluation
 - **Direction: always bolder** — discard changes that hedge or qualify the claim
-- **Log everything** — run logs in the loop directory; post summaries to your notification channel
+- **Log everything** — keep run logs in the loop directory and post summaries wherever your workflow expects progress updates
 - **Oracle quality = convergence quality** — spend time on oracle design; a vague oracle produces vague search
 
 ---
@@ -175,7 +183,7 @@ Next direction: [1 sentence]
 ## Reference files
 
 - **`references/oracle-design.md`** — oracle patterns by problem type (writing, strategy, title, essay, abstract) + dimension selection guide + panel size guidance
-- **`references/personas.md`** — ev-personas repo access, available personas + panels, selection logic, ad-hoc creation guide
+- **`references/personas.md`** — persona library structure, example panels, selection logic, ad-hoc creation guide
 - **`templates/program.md.tmpl`** — parameterised program template
 - **`templates/evaluate.md.tmpl`** — parameterised evaluate template
 - **`templates/experiment_v0.md.tmpl`** — starting state template

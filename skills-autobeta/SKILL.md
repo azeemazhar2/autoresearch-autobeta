@@ -1,9 +1,18 @@
 ---
-name: auto-beta
-description: Enhanced autoresearch skill with escape harness — prevents local minima and scans the conceptual landscape. Use instead of /autoresearch when you want deeper search: parallel threads, adaptive axes, crossover recombination. Same invocation pattern as autoresearch but runs 3 parallel search threads with tournament selection, basin detection, and domain-configurable fingerprinting. Trigger: /auto-beta, "use auto-beta", "run auto-beta on", or any autoresearch task where the user explicitly wants the enhanced harness. Cost: ~$90–150/run (vs ~$20 for basic autoresearch).
+name: autobeta
+description: >-
+  Enhanced autoresearch skill with an escape harness that prevents local
+  minima and scans the conceptual landscape. Use instead of /autoresearch
+  when you want deeper search through parallel threads, adaptive axes, and
+  crossover recombination. Same invocation pattern as autoresearch, but runs
+  three parallel search threads with tournament selection, basin detection,
+  and domain-configurable fingerprinting. Trigger: /autobeta, "use
+  autobeta", "run autobeta on", or any autoresearch task where the user
+  explicitly wants the enhanced harness. Cost: ~$90–150/run versus ~$20 for
+  basic autoresearch.
 ---
 
-# Auto-Beta Skill
+# AutoBeta Skill
 
 Enhanced autoresearch with escape harness. Same oracle-design pattern as `autoresearch` — but instead of single-thread hill-climbing, runs 3 parallel threads with landscape scanning mechanisms to find solutions pure hill-climbing would never reach.
 
@@ -16,7 +25,7 @@ Enhanced autoresearch with escape harness. Same oracle-design pattern as `autore
 ## Invocation
 
 ```
-/auto-beta "problem statement" [--oracle-hint "what matters"] [--iterations N] [--auto]
+/autobeta "problem statement" [--oracle-hint "what matters"] [--iterations N] [--auto]
 ```
 
 Same flags as `autoresearch`. Default: always show oracle + harness config for approval before starting.
@@ -187,7 +196,7 @@ Stop the loop when:
 
 Post convergence report:
 ```
-/auto-beta [task] CONVERGED
+/autobeta [task] CONVERGED
 
 Best candidate: [experiment]_vN.md (thread X)
 Final score: X.XX
@@ -197,7 +206,7 @@ Winning mechanisms (kept changes, ranked by score lift):
   1. +X.XX — [what changed]
   2. ...
 What didn't move: [discarded directions]
-Files: [project-dir]/[task-slug]-autoresearch/
+Files: [project-dir]/[task-slug]-autobeta/
 Cost: ~$XXX
 ```
 
@@ -206,7 +215,7 @@ Cost: ~$XXX
 ## Reference files
 
 - **`references/oracle-design.md`** — oracle patterns by problem type
-- **`references/personas.md`** — ev-personas access + selection guide
+- **`references/personas.md`** — persona library guide + selection logic
 - **`../skills-autoresearch/templates/`** — program, evaluate, experiment_v0 templates (shared with autoresearch)
 ---
 
