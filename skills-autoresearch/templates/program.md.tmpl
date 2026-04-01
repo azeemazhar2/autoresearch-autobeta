@@ -37,7 +37,7 @@ You are iterating on `{{EXPERIMENT_FILE}}`. It contains:
 
 ## What the evaluator measures
 
-After each iteration, `evaluate.md` scores against {{PANEL_SIZE}} reader/judge personas across {{NUM_DIMENSIONS}} dimensions. Single metric: geometric mean of dimension scores across personas. Higher is better. Keep if higher than previous best. Discard otherwise.
+After each iteration, `evaluate.md` scores against {{PANEL_SIZE}} reader/judge personas across {{NUM_DIMENSIONS}} dimensions. Single metric: geometric mean across dimensions for each persona, then arithmetic mean across personas. Higher is better. Keep if higher than previous best. Discard otherwise.
 
 Dimensions:
 {{DIMENSION_SUMMARY}}

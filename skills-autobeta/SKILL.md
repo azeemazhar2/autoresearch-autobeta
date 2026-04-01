@@ -8,8 +8,8 @@ description: >-
   three parallel search threads with tournament selection, basin detection,
   and domain-configurable fingerprinting. Trigger: /autobeta, "use
   autobeta", "run autobeta on", or any autoresearch task where the user
-  explicitly wants the enhanced harness. Cost: ~$15–25/run versus ~$2–5 for
-  basic autoresearch.
+  explicitly wants the enhanced harness. Beta status: this skill is still in
+  beta. Cost: ~$15–25/run versus ~$2–5 for basic autoresearch.
 ---
 
 # AutoBeta Skill
@@ -19,6 +19,8 @@ Enhanced autoresearch with escape harness. Same oracle-design pattern as `autore
 **When to use:** Complex problems where the solution space has many distinct conceptual regions. Writing, strategy, thesis framing, product positioning, investment theses. Not for quick polish tasks where basic `/autoresearch` is sufficient.
 
 **Cost:** ~$15–25/run. Always flag this to the user before starting.
+
+**Typical iteration range:** 20–50 iterations, depending on how many distinct regions the search uncovers.
 
 ---
 
@@ -66,7 +68,7 @@ Tournament interval: every 15 iterations
 Fingerprint check: every 5 iterations
 Escape: basin crossover (trigger: 3 consecutive escapes within 2% of best)
 Crossover: recombine top-3 historical bests
-Estimated cost: ~$15–25 for 30-iteration run
+Estimated cost: ~$15–25 per run
 
 FINGERPRINT VOCABULARY (domain-derived):
 Dim 1 — [label]: [options]
@@ -118,6 +120,8 @@ Each iteration across all 3 threads:
 - Output: FINAL SCORE, KEEP/DISCARD, WEAKEST ELEMENT, SUGGESTED DIRECTION
 
 ### Route result
+First assign the candidate back into the survey map, then apply the gate threshold for that cluster before deciding KEEP or DISCARD.
+
 ### G1 cluster assignment + gate threshold (uses survey_result)
 - G1: haiku call assigns candidate to nearest cluster (~$0.001). BOUNDARY_CASE → assign to less-explored cluster.
 - G2: classify cluster status — UNEXPLORED (no candidates assigned yet) / ACTIVE (1+ candidates, still improving) / EXHAUSTED (3+ consecutive non-improvements from this cluster)
@@ -204,7 +208,7 @@ Score history: [trajectory]
 Threads at convergence: [T1: X.XX | T2: X.XX | T3: X.XX]
 Winning mechanisms (kept changes, ranked by score lift):
   1. +X.XX — [what changed]
-  2. ...
+  2. +X.XX — [what changed]
 What didn't move: [discarded directions]
 Files: [project-dir]/[task-slug]-autobeta/
 Cost: ~$XXX

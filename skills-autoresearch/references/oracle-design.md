@@ -31,7 +31,7 @@ Best for: book theses, essay frames, intellectual arguments, paradigm claims.
 
 ### Writing — Title / Tagline / Cover copy
 
-Best for: product names, essay titles, positioning lines.
+Best for: book titles, product names, essay titles, positioning lines.
 
 | Dimension | Question | What a 10 looks like |
 |---|---|---|

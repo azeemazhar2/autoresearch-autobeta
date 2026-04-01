@@ -187,3 +187,21 @@ Next direction: [1 sentence]
 - **`templates/program.md.tmpl`** — parameterised program template
 - **`templates/evaluate.md.tmpl`** — parameterised evaluate template
 - **`templates/experiment_v0.md.tmpl`** — starting state template
+
+## Template variables
+
+- `TASK_SLUG` — short filesystem-safe identifier for the run
+- `DATE` — generation date inserted into rendered files
+- `EXPERIMENT_LABEL` — human-readable label for the iterated artifact
+- `EXPERIMENT_FILE` — current experiment filename
+- `EXPERIMENT_CONTENT` — starting candidate body used in `experiment_v0.md`
+- `DIMENSION_SUMMARY` — compact list of scoring dimensions and questions
+- `DIMENSION_DEFINITIONS` — full per-dimension definitions for the evaluator template
+- `DIRECTION_OF_TRAVEL` — steering instruction such as bolder, sharper, or more specific
+- `EXPERIMENT_STRUCTURE` — short description of the experiment file contents
+- `PANEL_DESCRIPTION` — selected judge personas and their roles
+- `PANEL_TYPE` — panel category for framing the evaluator
+- `PANEL_SIZE` — number of personas in the panel
+- `NUM_DIMENSIONS` — number of scoring dimensions in the oracle
+- `OUTPUT_FORMAT_EXAMPLE` — example evaluator response format
+- `EVALUATOR_CONSTRAINTS` — hard rules the evaluator must obey

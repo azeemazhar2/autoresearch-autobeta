@@ -2,16 +2,18 @@
 
 ## What is this?
 
-This repository contains two **AI skill definitions** for autonomous iterative research — a pattern inspired by [Andrej Karpathy's observation](https://x.com/karpathy/status/1886192184808149383) (March 2026) that any domain with a scalar oracle and fast feedback can be optimised.
+This repository contains two **AI skill definitions** for autonomous iterative research — a pattern inspired by [Andrej Karpathy's observation](https://x.com/karpathy/status/1886192184808149383) (March 2026; URL correct at time of writing) that any domain with a scalar oracle and fast feedback can be optimised.
 
 The core loop is simple: a human states a problem, the AI auto-designs a **scoring oracle** (judge panel + scoring dimensions), then iterates one atomic change at a time — keeping improvements, discarding regressions — until convergence. The oracle quality determines everything.
+
+**Naming convention:** canonical invocation and machine-readable names are `autoresearch` and `autobeta`; display titles in headings may use `AutoResearch`, `Autoresearch`, and `AutoBeta`.
 
 **Two flavors:**
 
 | | AutoResearch | AutoBeta |
 |---|---|---|
 | **Speed** | 5–15 minutes | 45–90 minutes |
-| **Cost** | ~$2–5 per run | ~$12–25 per run |
+| **Cost** | ~$2–5 per run | ~$15–25 per run |
 | **Strategy** | Single-thread hill climbing | Multi-thread landscape search with escape mechanisms |
 | **Best for** | Quick refinement tasks | Complex strategy where the solution space has many distinct regions |
 
@@ -24,9 +26,9 @@ The core loop is simple: a human states a problem, the AI auto-designs a **scori
 ### 1. **skills-autoresearch/** — AutoResearch Skill
 
 **Files:**
-- `SKILL.md` — Complete skill definition, usage guide, triggers, examples
-- `references/` — Background materials (oracle design, personas)
-- `templates/` — Execution templates for the iteration loop
+- `skills-autoresearch/SKILL.md` — Complete skill definition, usage guide, triggers, examples
+- `skills-autoresearch/references/` — Background materials (oracle design, personas)
+- `skills-autoresearch/templates/` — Execution templates for the iteration loop
 
 **What it does:**
 - Autonomous iterative improvement of any writing or thinking task
@@ -41,8 +43,8 @@ The core loop is simple: a human states a problem, the AI auto-designs a **scori
 ### 2. **skills-autobeta/** — AutoBeta Skill
 
 **Files:**
-- `SKILL.md` — Complete skill definition, invocation syntax, configuration
-- `references/` — Background materials (oracle design, evaluation frameworks)
+- `skills-autobeta/SKILL.md` — Complete skill definition, invocation syntax, configuration
+- `skills-autobeta/references/` — Background materials (oracle design, personas)
 - Uses shared templates from `skills-autoresearch/templates/`
 
 **What it does:**
@@ -50,8 +52,8 @@ The core loop is simple: a human states a problem, the AI auto-designs a **scori
 - Phase 0: Conceptual landscape survey (3-cluster mapping)
 - Phase 1: Oracle design (persona + scoring dimensions)
 - Phase 2–5: 3 parallel threads with tournament selection + escape detection
-- Converges on best strategy when improvement stalls across all threads
-- Returns board-ready memo + score progression + iteration history
+- Converges after 10 consecutive non-improvements across all threads
+- Returns best candidate + score history + thread convergence snapshot + iteration history
 
 **Use case:** Deep strategy research, thesis refinement, complex problem-solving
 
@@ -132,14 +134,14 @@ Phase 2–5: 3 parallel search threads
     Thread 3: Dimension C exploration
     
     Per thread:
-      - Generate candidates (v0, v1, v2...)
+      - Generate successive candidates (v0, v1, v2, ...)
       - Score via oracle (Opus)
       - Escape if stalled (axis-based or basin crossover)
       - Tournament every 15 iterations
   ↓
-Converge on best (10+ non-improvements across ALL threads = stop)
+Converge on best (10 consecutive non-improvements across ALL threads = stop)
   ↓
-Return memo + score progression + all iterations (45–90 min)
+Return best candidate + score progression + all iterations (45–90 min)
 ```
 
 ---
@@ -165,11 +167,11 @@ Return memo + score progression + all iterations (45–90 min)
 ## Example Run
 
 **Skill used:** AutoBeta
-**Question:** "How do we build AI capabilities that create lasting advantage for Exponential View?"
+**Question:** "How do we build defensible AI capabilities that create lasting competitive advantage?"
 **Iterations:** 27
 **Result:** Score 9.74/10, converged on regulatory monopoly thesis
 **Time:** 43m 55s
-**Cost:** ~$12–20
+**Cost:** ~$15–25
 
 The **skill** (this repo) is the reusable tool definition. The run above is one **instance** — a specific output produced by invoking the skill.
 
@@ -210,7 +212,7 @@ cat skills-autoresearch/SKILL.md
 cat skills-autobeta/SKILL.md
 ```
 
-Then explore the oracle design guide (`references/oracle-design.md`) — it contains scoring dimension patterns for different problem types (writing, strategy, title, essay, abstract) that are useful beyond this specific tool.
+Then explore the oracle design guide (`skills-autoresearch/references/oracle-design.md`) — it contains scoring dimension patterns for different problem types (writing, strategy, title, essay, abstract) that are useful beyond this specific tool.
 
 ---
 
@@ -231,4 +233,4 @@ Then explore the oracle design guide (`references/oracle-design.md`) — it cont
 
 **Repository created:** 26 March 2026
 **Last updated:** 1 April 2026
-**Status:** Active production skills
+**Status:** autoresearch — stable; autobeta — beta
