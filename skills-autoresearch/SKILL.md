@@ -167,7 +167,7 @@ Next direction: [1 sentence]
 - **The oracle is frozen** for the duration of a run — never modify evaluate.md mid-run
 - **Evaluator must be strong** — always opus-bedrock for evaluation
 - **Direction: always bolder** — discard changes that hedge or qualify the claim
-- **Log everything** — run logs in the loop directory; Discord gets summaries
+- **Log everything** — run logs in the loop directory; post summaries to your notification channel
 - **Oracle quality = convergence quality** — spend time on oracle design; a vague oracle produces vague search
 
 ---
