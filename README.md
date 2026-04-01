@@ -165,7 +165,7 @@ Return memo + score progression + all iterations (45–90 min)
 ## Example Run
 
 **Skill used:** AutoBeta
-**Question:** "How do we build AI capabilities that create lasting advantage for Pearson Education?"
+**Question:** "How do we build AI capabilities that create lasting advantage for Exponential View?"
 **Iterations:** 27
 **Result:** Score 9.74/10, converged on regulatory monopoly thesis
 **Time:** 43m 55s
